@@ -5,6 +5,7 @@ import { Toaster } from "sonner";
 import { cn } from "@/lib/utils";
 import FireOverlay from "@/components/FireOverlay";
 import GlobalTimer from "@/components/GlobalTimer";
+import { EVENT_BRANDING } from "@/config/branding";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -18,20 +19,20 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "HackArena 2K26 — Code. Compete. Conquer.",
-  description: "HackArena 2K26: Real-time monitored hackathon system with automated anti-cheat, live deployment scoring, and strike enforcement.",
+  title: `${EVENT_BRANDING.fullName} — ${EVENT_BRANDING.tagline}`,
+  description: EVENT_BRANDING.description,
   icons: {
     icon: [
-      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: EVENT_BRANDING.faviconPath, type: "image/svg+xml" },
     ],
-    apple: "/hackarena-logo.png",
+    apple: EVENT_BRANDING.logoPath,
   },
   openGraph: {
-    title: "HackArena 2K26",
-    description: "HackArena 2K26: Real-time monitored hackathon system.",
+    title: EVENT_BRANDING.fullName,
+    description: `${EVENT_BRANDING.fullName}: Real-time monitored hackathon system.`,
     type: "website",
     url: "https://hack-arena-snowy.vercel.app/",
-    siteName: "HackArena",
+    siteName: EVENT_BRANDING.name,
   },
 };
 

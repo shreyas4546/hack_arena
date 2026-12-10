@@ -115,7 +115,7 @@ export default function BackgroundBeams() {
         angle: (Math.random() - 0.5) * 0.5, 
         baseSpeed: Math.random() * 0.8 + 0.2, 
         baseOpacity: Math.random() * 0.2 + 0.15, 
-        color: Math.random() > 0.85 ? "6, 182, 212" : "249, 115, 22" 
+        color: Math.random() > 0.35 ? "6, 182, 212" : "14, 165, 233" 
       });
     }
 
@@ -169,12 +169,11 @@ export default function BackgroundBeams() {
 
   return (
     <div className="absolute inset-0 pointer-events-none z-0">
-      {/* Dynamic Ambient Glow Layer 
-          This visually reacts to the phase progress by intensely warming up the background in Phase 3 */}
+      {/* Dynamic Ambient Glow Layer */}
       <div 
         className={cn(
-          "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[600px] bg-orange-600/10 blur-[120px] rounded-full transition-all duration-[5000ms] ease-in-out mix-blend-screen",
-          phaseGlow === 0 ? "opacity-0 scale-90" : phaseGlow === 1 ? "opacity-40 scale-100" : "opacity-100 scale-125 bg-orange-500/20"
+          "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[600px] bg-cyan-500/10 blur-[120px] rounded-full transition-all duration-[5000ms] ease-in-out mix-blend-screen",
+          phaseGlow === 0 ? "opacity-0 scale-90" : phaseGlow === 1 ? "opacity-40 scale-100" : "opacity-100 scale-125 bg-sky-500/20"
         )} 
       />
       

@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Lock, Terminal, Menu, X, Timer, LogOut } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { supabase } from "@/lib/supabase";
+import { EVENT_BRANDING } from "@/config/branding";
 
 type TimerData = {
   status: "running" | "paused" | "stopped" | "unset";
@@ -97,15 +98,15 @@ export default function Navbar() {
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3 group shrink-0 transition-all duration-300 hover:scale-[1.03]">
             <Image
-              src="/hackarena-logo.png"
-              alt="HackArena 2K26"
-              width={48}
-              height={48}
-              className="object-contain transition-all duration-300 group-hover:drop-shadow-[0_0_12px_rgba(251,146,60,0.6)]"
+              src={EVENT_BRANDING.logoPath}
+              alt={EVENT_BRANDING.fullName}
+              width={44}
+              height={44}
+              className="object-contain rounded-xl transition-all duration-300 group-hover:drop-shadow-[0_0_12px_rgba(6,182,212,0.65)]"
               priority
             />
-            <span className="font-black text-white/90 text-base tracking-tight hidden sm:inline group-hover:text-white transition-colors">
-              HackArena<span className="text-orange-400/90 ml-1 font-bold">2K26</span>
+            <span className="font-black text-white/95 text-base tracking-tight hidden sm:inline group-hover:text-white transition-colors">
+              {EVENT_BRANDING.wordmarkFirst}<span className="text-cyan-400">{EVENT_BRANDING.wordmarkAccent}</span><span className="text-sky-400/90 ml-1.5 font-bold text-xs">{EVENT_BRANDING.edition}</span>
             </span>
           </Link>
 
@@ -117,13 +118,13 @@ export default function Navbar() {
                   <button
                     className={cn(
                       "group relative px-4 py-2 text-[11px] font-bold uppercase tracking-[0.15em] rounded-xl transition-all duration-400 cursor-pointer overflow-hidden hover:scale-[1.02]",
-                      pathname === link.href ? "text-white bg-white/[0.08] shadow-[0_0_15px_rgba(251,146,60,0.08)]" : "text-slate-400 hover:text-orange-400 hover:bg-white/[0.04]"
+                      pathname === link.href ? "text-white bg-white/[0.08] shadow-[0_0_15px_rgba(6,182,212,0.12)]" : "text-slate-400 hover:text-cyan-400 hover:bg-white/[0.04]"
                     )}
                   >
                     <span className="relative z-10">{link.label}</span>
                     <span className={cn(
-                      "absolute left-0 bottom-0 h-[2.5px] bg-gradient-to-r from-orange-500 to-amber-400 transition-all duration-350 ease-in-out rounded-full",
-                      pathname === link.href ? "w-full opacity-100 shadow-[0_0_12px_rgba(249,115,22,0.8)]" : "w-0 opacity-0 group-hover:w-full group-hover:opacity-100 group-hover:shadow-[0_0_12px_rgba(249,115,22,0.8)]"
+                      "absolute left-0 bottom-0 h-[2.5px] bg-gradient-to-r from-cyan-400 to-sky-400 transition-all duration-350 ease-in-out rounded-full",
+                      pathname === link.href ? "w-full opacity-100 shadow-[0_0_12px_rgba(6,182,212,0.8)]" : "w-0 opacity-0 group-hover:w-full group-hover:opacity-100 group-hover:shadow-[0_0_12px_rgba(6,182,212,0.8)]"
                     )} />
                   </button>
                 </Link>

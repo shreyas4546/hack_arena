@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
+import { EVENT_BRANDING } from "@/config/branding";
 
 export default function Preloader() {
   const [isLoading, setIsLoading] = useState(true);
@@ -31,10 +32,10 @@ export default function Preloader() {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, scale: 1.05, filter: "blur(5px)" }}
           transition={{ duration: 0.6, ease: "easeInOut" }}
-          className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#020617]"
+          className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#02060a]"
         >
           {/* Subtle Cyberpunk Grid Behind Logo */}
-          <div className="absolute inset-0 bg-[linear-gradient(rgba(225,29,72,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(225,29,72,0.03)_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_70%,transparent_100%)] pointer-events-none" />
+          <div className="absolute inset-0 bg-[linear-gradient(rgba(6,182,212,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(6,182,212,0.04)_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_70%,transparent_100%)] pointer-events-none" />
           
           <motion.div
             initial={{ scale: 0.8, opacity: 0 }}
@@ -49,7 +50,7 @@ export default function Preloader() {
                 opacity: [0.15, 0.45, 0.15]
               }}
               transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute w-[300px] h-[300px] bg-amber-500/30 blur-[60px] rounded-full z-0"
+              className="absolute w-[300px] h-[300px] bg-cyan-400/25 blur-[60px] rounded-full z-0"
             />
             <motion.div
               animate={{ 
@@ -57,17 +58,17 @@ export default function Preloader() {
                 opacity: [0.1, 0.3, 0.1]
               }}
               transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute w-[250px] h-[250px] bg-rose-500/20 blur-[80px] rounded-full z-0"
+              className="absolute w-[250px] h-[250px] bg-sky-500/20 blur-[80px] rounded-full z-0"
             />
             
-            {/* The Logo. Using 'screen' blend mode removes black backgrounds natively on dark themes */}
+            {/* The Logo */}
             <Image 
-              src="/hackarena-logo.png" 
-              alt="HackArena 2K26 Engine Boot" 
-              width={400} 
-              height={400} 
+              src={EVENT_BRANDING.logoPath}
+              alt={`${EVENT_BRANDING.fullName} Engine Boot`}
+              width={360}
+              height={360}
               priority
-              className="relative z-10 drop-shadow-[0_0_25px_rgba(244,63,94,0.4)]"
+              className="relative z-10 rounded-3xl drop-shadow-[0_0_30px_rgba(6,182,212,0.45)]"
             />
           </motion.div>
 
@@ -83,7 +84,7 @@ export default function Preloader() {
                 initial={{ x: "-100%" }}
                 animate={{ x: "0%" }}
                 transition={{ duration: 2.3, ease: "circOut" }}
-                className="h-full bg-gradient-to-r from-rose-600 to-amber-400 shadow-[0_0_10px_rgba(244,63,94,0.6)]"
+                className="h-full bg-gradient-to-r from-sky-500 to-cyan-300 shadow-[0_0_12px_rgba(6,182,212,0.7)]"
               />
             </div>
             <p className="text-[10px] font-mono font-bold tracking-[0.3em] text-cyan-400 uppercase drop-shadow-[0_0_5px_rgba(34,211,238,0.4)]">

@@ -10,6 +10,7 @@ import { Trophy, ArrowLeft, Github, CheckCircle2, Lock, Users, Target, BookOpen 
 import Link from "next/link";
 
 import { problemStatements, domains } from "@/constants/problemStatements";
+import { EVENT_BRANDING } from "@/config/branding";
 
 export default function RegisterPage() {
   const [teamName, setTeamName] = useState("");
@@ -102,9 +103,9 @@ export default function RegisterPage() {
   };
 
   return (
-    <main className="noise-overlay min-h-screen bg-[#050505] text-slate-50 flex flex-col items-center justify-center py-20 px-4 selection:bg-orange-500/30 font-sans relative">
+    <main className="noise-overlay min-h-screen bg-[#02060a] text-slate-50 flex flex-col items-center justify-center py-20 px-4 selection:bg-cyan-500/30 font-sans relative">
       <div className="fixed inset-0 z-0 pointer-events-none">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_-5%,rgba(251,146,60,0.06),transparent_55%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_-5%,rgba(6,182,212,0.08),transparent_55%)]" />
         <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.012)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.012)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_50%,transparent_100%)]" />
       </div>
 
@@ -113,27 +114,27 @@ export default function RegisterPage() {
         transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
         className="relative z-10 w-full max-w-xl space-y-8"
       >
-        <Link href="/" className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-orange-400 transition-colors group">
+        <Link href="/" className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-cyan-400 transition-colors group">
           <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
           Back to Home
         </Link>
 
-        <div className="rounded-2xl bg-white/[0.02] border border-white/[0.05] p-9 md:p-11 backdrop-blur-xl shadow-[0_20px_60px_-15px_rgba(0,0,0,0.5)] relative overflow-hidden hover:border-orange-500/15 transition-all duration-500">
-          <div className="absolute top-0 right-0 -mt-24 -mr-24 w-72 h-72 bg-orange-500/[0.04] rounded-full blur-[120px] pointer-events-none" />
+        <div className="rounded-2xl bg-white/[0.02] border border-white/[0.05] p-9 md:p-11 backdrop-blur-xl shadow-[0_20px_60px_-15px_rgba(0,0,0,0.5)] relative overflow-hidden hover:border-cyan-400/20 transition-all duration-500">
+          <div className="absolute top-0 right-0 -mt-24 -mr-24 w-72 h-72 bg-cyan-500/[0.05] rounded-full blur-[120px] pointer-events-none" />
 
           <div className="flex items-center gap-4 mb-10 relative z-10">
-            <div className="p-4 rounded-2xl bg-gradient-to-br from-orange-500/15 to-amber-500/8 border border-orange-500/15">
-              <Trophy className="w-7 h-7 text-orange-400" />
+            <div className="p-4 rounded-2xl bg-gradient-to-br from-cyan-500/15 to-sky-500/10 border border-cyan-400/20">
+              <Trophy className="w-7 h-7 text-cyan-400" />
             </div>
             <div>
               <h1 className="text-2xl font-black text-white tracking-tight">Register Team</h1>
-              <p className="text-sm text-slate-500 font-medium">Join the HackArena</p>
+              <p className="text-sm text-slate-500 font-medium">Join {EVENT_BRANDING.name}</p>
             </div>
           </div>
 
           {fetchingSettings ? (
             <div className="relative z-10 flex flex-col items-center justify-center py-20">
-              <div className="w-8 h-8 rounded-full border-2 border-slate-800 border-t-orange-500 animate-spin" />
+              <div className="w-8 h-8 rounded-full border-2 border-slate-800 border-t-cyan-400 animate-spin" />
             </div>
           ) : registrationLocked ? (
             <div className="relative z-10 flex flex-col items-center text-center py-10 space-y-5 animate-in fade-in zoom-in-95 duration-300">
@@ -159,7 +160,7 @@ export default function RegisterPage() {
                 <Button onClick={() => setMessage("")} variant="outline" className="border-white/[0.08] bg-white/[0.03] text-slate-300 flex-1 h-12 cursor-pointer rounded-xl">
                   Register Another
                 </Button>
-                <Button onClick={() => window.location.href = '/dashboard'} className="bg-gradient-to-r from-orange-500 to-amber-400 text-black font-bold flex-1 h-12 cursor-pointer hover:shadow-[0_0_25px_rgba(251,146,60,0.25)] rounded-xl">
+                <Button onClick={() => window.location.href = '/dashboard'} className="bg-gradient-to-r from-cyan-400 to-sky-500 text-slate-950 font-bold flex-1 h-12 cursor-pointer hover:shadow-[0_0_25px_rgba(6,182,212,0.3)] rounded-xl">
                   Go to Dashboard
                 </Button>
               </div>
@@ -170,7 +171,7 @@ export default function RegisterPage() {
               {/* PRIMARY DETAILS */}
               <div className="space-y-5">
                 <h3 className="text-sm font-black text-white uppercase tracking-wider flex items-center gap-2 border-b border-white/[0.06] pb-3">
-                  <Target className="w-4 h-4 text-orange-400" /> Mission Directives
+                  <Target className="w-4 h-4 text-cyan-400" /> Mission Directives
                 </h3>
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -184,7 +185,7 @@ export default function RegisterPage() {
                           setDomain(e.target.value);
                           setProbStatement("");
                         }}
-                        className="w-full bg-white/[0.03] border border-white/[0.06] text-white focus:ring-orange-500/40 h-12 rounded-xl px-4 text-sm appearance-none focus:outline-none focus:border-orange-500/40"
+                        className="w-full bg-white/[0.03] border border-white/[0.06] text-white focus:ring-cyan-500/40 h-12 rounded-xl px-4 text-sm appearance-none focus:outline-none focus:border-cyan-400/40"
                       >
                         <option value="" disabled className="text-slate-500">Pick a Category...</option>
                         {domains.map((d) => (
@@ -205,7 +206,7 @@ export default function RegisterPage() {
                         value={probStatement}
                         onChange={(e) => setProbStatement(e.target.value)}
                         disabled={!domain}
-                        className="w-full bg-white/[0.03] border border-white/[0.06] text-white disabled:opacity-50 focus:ring-orange-500/40 h-12 rounded-xl px-4 text-sm appearance-none focus:outline-none focus:border-orange-500/40"
+                        className="w-full bg-white/[0.03] border border-white/[0.06] text-white disabled:opacity-50 focus:ring-cyan-500/40 h-12 rounded-xl px-4 text-sm appearance-none focus:outline-none focus:border-cyan-400/40"
                       >
                         <option value="" disabled className="text-slate-500">
                           {domain ? "Pick a Statement..." : "Select Category first"}
@@ -228,7 +229,7 @@ export default function RegisterPage() {
                     placeholder="e.g. Byte Builders"
                     value={teamName}
                     onChange={(e) => setTeamName(e.target.value)}
-                    className="bg-white/[0.03] border-white/[0.06] text-white placeholder:text-slate-600 focus-visible:ring-orange-500/40 h-12 text-sm rounded-xl"
+                    className="bg-white/[0.03] border-white/[0.06] text-white placeholder:text-slate-600 focus-visible:ring-cyan-400/40 h-12 text-sm rounded-xl"
                   />
                 </div>
               </div>
@@ -333,7 +334,7 @@ export default function RegisterPage() {
 
               <Button
                 type="submit"
-                className="w-full h-13 mt-5 bg-gradient-to-r from-orange-500 to-amber-400 text-black font-bold text-base transition-all hover:shadow-[0_0_35px_rgba(251,146,60,0.3)] hover:scale-[1.02] cursor-pointer rounded-xl py-3.5"
+                className="w-full h-13 mt-5 bg-gradient-to-r from-cyan-400 to-sky-500 text-slate-950 font-bold text-base transition-all hover:shadow-[0_0_35px_rgba(6,182,212,0.35)] hover:scale-[1.02] cursor-pointer rounded-xl py-3.5"
                 disabled={loading}
               >
                 {loading ? "Registering..." : "Initialise Registration"}

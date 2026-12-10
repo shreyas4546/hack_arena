@@ -151,13 +151,13 @@ export default function CursorTrail() {
     let lastTime = performance.now();
 
     const getColor = (life: number, type: Particle["type"]) => {
-      if (type === "smoke") return { r: 140, g: 120, b: 100, a: life * 0.12 };
-      if (type === "ember") return { r: 255, g: Math.floor(130 + life * 90), b: Math.floor(20 * life), a: Math.min(1, life * 0.8) };
-      // Flame
-      if (life > 0.7) return { r: 255, g: Math.floor(220 + ((life - 0.7) / 0.3) * 35), b: Math.floor(80 + ((life - 0.7) / 0.3) * 100), a: 0.5 + ((life - 0.7) / 0.3) * 0.3 };
-      if (life > 0.4) return { r: 255, g: Math.floor(130 + ((life - 0.4) / 0.3) * 90), b: Math.floor(10 + ((life - 0.4) / 0.3) * 70), a: 0.35 + ((life - 0.4) / 0.3) * 0.15 };
+      if (type === "smoke") return { r: 100, g: 135, b: 150, a: life * 0.11 };
+      if (type === "ember") return { r: Math.floor(80 + life * 175), g: Math.floor(215 + life * 40), b: 255, a: Math.min(1, life * 0.85) };
+      // Electric cyan plasma flame
+      if (life > 0.7) return { r: Math.floor(140 + ((life - 0.7) / 0.3) * 115), g: Math.floor(235 + ((life - 0.7) / 0.3) * 20), b: 255, a: 0.5 + ((life - 0.7) / 0.3) * 0.3 };
+      if (life > 0.4) return { r: Math.floor(10 + ((life - 0.4) / 0.3) * 90), g: Math.floor(190 + ((life - 0.4) / 0.3) * 55), b: 255, a: 0.35 + ((life - 0.4) / 0.3) * 0.15 };
       const t = Math.max(0, life / 0.4);
-      return { r: Math.floor(180 + t * 75), g: Math.floor(50 + t * 80), b: 0, a: t * 0.3 };
+      return { r: 0, g: Math.floor(90 + t * 100), b: Math.floor(170 + t * 85), a: t * 0.3 };
     };
 
     // ════ RENDER LOOP ════

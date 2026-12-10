@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getLatestPushTime } from "@/lib/github";
+import { EVENT_BRANDING } from "@/config/branding";
 
 export async function POST(request: Request) {
   try {
@@ -15,7 +16,7 @@ export async function POST(request: Request) {
     } else {
       return NextResponse.json({ 
         success: false, 
-        error: "Repository is private, misspelled, or entirely empty. The HackArena engine cannot see it." 
+        error: `Repository is private, misspelled, or entirely empty. The ${EVENT_BRANDING.name} engine cannot see it.` 
       });
     }
   } catch (error: any) {

@@ -111,9 +111,9 @@ export default function SubmitPage() {
   };
 
   return (
-    <main className="noise-overlay min-h-screen bg-[#050505] text-slate-50 flex flex-col items-center py-24 px-4 selection:bg-orange-500/30 font-sans relative">
+    <main className="noise-overlay min-h-screen bg-[#02060a] text-slate-50 flex flex-col items-center py-24 px-4 selection:bg-cyan-500/30 font-sans relative">
       <div className="fixed inset-0 z-0 pointer-events-none">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_70%_at_50%_-15%,rgba(251,146,60,0.06),transparent_60%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_70%_at_50%_-15%,rgba(6,182,212,0.08),transparent_60%)]" />
         <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.012)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.012)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_50%,transparent_100%)]" />
       </div>
 
@@ -122,7 +122,7 @@ export default function SubmitPage() {
         transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
         className="w-full max-w-2xl mb-8 relative z-10"
       >
-        <Link href="/" className="text-slate-500 hover:text-orange-400 flex items-center gap-2 group transition-colors w-fit">
+        <Link href="/" className="text-slate-500 hover:text-cyan-400 flex items-center gap-2 group transition-colors w-fit">
           <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
           Back to Home
         </Link>
@@ -133,12 +133,12 @@ export default function SubmitPage() {
         transition={{ duration: 0.5, delay: 0.1, ease: [0.23, 1, 0.32, 1] }}
         className="w-full max-w-2xl relative z-10"
       >
-        <PremiumCard glowColor="rgba(251,146,60,0.06)" className="p-9 sm:p-11 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.5)]" noLift>
-        <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-orange-500/[0.04] rounded-full blur-[120px] pointer-events-none -mr-24 -mt-24" />
+        <PremiumCard glowColor="rgba(6,182,212,0.08)" className="p-9 sm:p-11 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.5)]" noLift>
+        <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-cyan-500/[0.05] rounded-full blur-[120px] pointer-events-none -mr-24 -mt-24" />
 
         <div className="relative z-10 mb-10">
-          <h1 className="flex items-center gap-3 text-3xl sm:text-4xl font-black bg-gradient-to-r from-white via-orange-100 to-orange-400 bg-clip-text text-transparent tracking-tight">
-            <Rocket className="w-8 h-8 text-orange-400" />
+          <h1 className="flex items-center gap-3 text-3xl sm:text-4xl font-black bg-gradient-to-r from-white via-cyan-100 to-cyan-400 bg-clip-text text-transparent tracking-tight">
+            <Rocket className="w-8 h-8 text-cyan-400" />
             Final Submission
           </h1>
           <p className="text-slate-500 mt-4 font-medium text-sm sm:text-base leading-relaxed">
@@ -148,7 +148,7 @@ export default function SubmitPage() {
 
         {fetchingSettings ? (
           <div className="relative z-10 flex flex-col items-center justify-center py-20">
-            <div className="w-8 h-8 rounded-full border-2 border-slate-800 border-t-orange-500 animate-spin" />
+            <div className="w-8 h-8 rounded-full border-2 border-slate-800 border-t-cyan-400 animate-spin" />
           </div>
         ) : submissionsLocked ? (
           <div className="relative z-10 flex flex-col items-center text-center py-10 space-y-5 animate-in fade-in zoom-in-95 duration-300">
@@ -217,7 +217,7 @@ export default function SubmitPage() {
                 placeholder="Registered Team Name"
                 value={teamName}
                 onChange={(e) => setTeamName(e.target.value)}
-                className="bg-white/[0.03] border-white/[0.06] text-white placeholder:text-slate-600 focus-visible:ring-orange-500/40 h-12 rounded-xl"
+                className="bg-white/[0.03] border-white/[0.06] text-white placeholder:text-slate-600 focus-visible:ring-cyan-400/40 h-12 rounded-xl"
               />
             </div>
             <div className="space-y-2.5">
@@ -228,19 +228,19 @@ export default function SubmitPage() {
                 placeholder="https://github.com/username/repo"
                 value={repoUrl}
                 onChange={(e) => setRepoUrl(e.target.value)}
-                className="bg-white/[0.03] border-white/[0.06] text-white placeholder:text-slate-600 focus-visible:ring-orange-500/40 h-12 rounded-xl"
+                className="bg-white/[0.03] border-white/[0.06] text-white placeholder:text-slate-600 focus-visible:ring-cyan-400/40 h-12 rounded-xl"
               />
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2.5">
                 <label className="text-xs font-bold text-slate-400 uppercase tracking-widest">Category</label>
                 <Select required value={category} onValueChange={(val: string) => { setCategory(val); setProblemStatement(""); }}>
-                  <SelectTrigger className="w-full h-12 bg-white/[0.03] border-white/[0.06] text-white focus:ring-orange-500/40 rounded-xl">
+                  <SelectTrigger className="w-full h-12 bg-white/[0.03] border-white/[0.06] text-white focus:ring-cyan-400/40 rounded-xl">
                     <SelectValue placeholder="Select a Category" />
                   </SelectTrigger>
-                  <SelectContent className="bg-[#0e0e0e] border-white/[0.08] text-white rounded-xl">
+                  <SelectContent className="bg-[#070b10] border-white/[0.08] text-white rounded-xl">
                     {Object.keys(problemStatements).map((cat) => (
-                      <SelectItem key={cat} value={cat} className="focus:bg-orange-500/15 focus:text-orange-100">{cat}</SelectItem>
+                      <SelectItem key={cat} value={cat} className="focus:bg-cyan-500/15 focus:text-cyan-100">{cat}</SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
@@ -248,12 +248,12 @@ export default function SubmitPage() {
               <div className="space-y-2.5">
                 <label className="text-xs font-bold text-slate-400 uppercase tracking-widest">Problem Statement</label>
                 <Select required value={problemStatement} onValueChange={setProblemStatement} disabled={!category}>
-                  <SelectTrigger className="w-full h-12 bg-white/[0.03] border-white/[0.06] text-white focus:ring-orange-500/40 disabled:opacity-50 rounded-xl">
+                  <SelectTrigger className="w-full h-12 bg-white/[0.03] border-white/[0.06] text-white focus:ring-cyan-400/40 disabled:opacity-50 rounded-xl">
                     <SelectValue placeholder={category ? "Select a Problem Statement" : "Select Category First"} />
                   </SelectTrigger>
-                  <SelectContent className="bg-[#0e0e0e] border-white/[0.08] text-white rounded-xl">
+                  <SelectContent className="bg-[#070b10] border-white/[0.08] text-white rounded-xl">
                     {category ? problemStatements[category].map((prob) => (
-                      <SelectItem key={prob.title} value={prob.title} className="focus:bg-orange-500/15 focus:text-orange-100">{prob.title}</SelectItem>
+                      <SelectItem key={prob.title} value={prob.title} className="focus:bg-cyan-500/15 focus:text-cyan-100">{prob.title}</SelectItem>
                     )) : null}
                   </SelectContent>
                 </Select>
@@ -268,14 +268,14 @@ export default function SubmitPage() {
                 placeholder="https://your-project.vercel.app"
                 value={deployUrl}
                 onChange={(e) => setDeployUrl(e.target.value)}
-                className="bg-white/[0.03] border-white/[0.06] text-white placeholder:text-slate-600 focus-visible:ring-orange-500/40 h-12 rounded-xl"
+                className="bg-white/[0.03] border-white/[0.06] text-white placeholder:text-slate-600 focus-visible:ring-cyan-400/40 h-12 rounded-xl"
               />
             </div>
 
             {error && <div className="p-4 bg-rose-500/8 border border-rose-500/15 text-rose-400 rounded-xl text-sm font-medium">{error}</div>}
             {message && <div className="p-4 bg-emerald-500/8 border border-emerald-500/15 text-emerald-400 rounded-xl text-sm font-medium">{message}</div>}
 
-            <Button type="submit" className="w-full h-14 text-base mt-8 bg-gradient-to-r from-orange-500 to-amber-400 text-black font-bold transition-all rounded-xl hover:scale-[1.02] hover:shadow-[0_0_35px_rgba(251,146,60,0.3)] cursor-pointer" disabled={loading}>
+            <Button type="submit" className="w-full h-14 text-base mt-8 bg-gradient-to-r from-cyan-400 to-sky-500 text-slate-950 font-bold transition-all rounded-xl hover:scale-[1.02] hover:shadow-[0_0_35px_rgba(6,182,212,0.35)] cursor-pointer" disabled={loading}>
               {loading ? "Verifying & Submitting..." : "Submit Final Project"}
             </Button>
           </form>

@@ -2,6 +2,7 @@ import net from "net";
 import dns from "dns/promises";
 import http from "http";
 import https from "https";
+import { EVENT_BRANDING } from "@/config/branding";
 
 /**
  * Validates whether an IP address belongs to a safe public range.
@@ -171,7 +172,7 @@ export async function safePingUrl(urlString: string, timeoutMs = 5000): Promise<
         servername: net.isIP(host) ? undefined : host, // SNI verification
         headers: {
           Host: host + (parsed.port ? `:${parsed.port}` : ""),
-          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 (compatible; HackArena/1.0)",
+          "User-Agent": `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 (compatible; ${EVENT_BRANDING.userAgentBrand})`,
           Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
         },
         timeout: timeoutMs,

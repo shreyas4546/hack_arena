@@ -11,6 +11,7 @@ import Link from "next/link";
 import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
+import { EVENT_BRANDING } from "@/config/branding";
 
 type Team = {
   id: string;
@@ -108,7 +109,7 @@ export default function ParticipantsPage() {
                 Participants
               </h1>
               <p className="text-slate-400 mt-1 font-medium">
-                {loading ? "Loading..." : <><span className="text-cyan-400 font-bold text-lg">{teams.length}</span> team{teams.length !== 1 ? "s" : ""} registered for HackArena 2K26</>}
+                {loading ? "Loading..." : <><span className="text-cyan-400 font-bold text-lg">{teams.length}</span> team{teams.length !== 1 ? "s" : ""} registered for {EVENT_BRANDING.fullName}</>}
               </p>
             </div>
             <button onClick={() => { setLoading(true); fetchTeams(); }} className="p-2.5 rounded-xl bg-slate-900/50 border border-white/10 text-slate-400 hover:text-cyan-400 hover:border-cyan-500/30 transition-all" title="Refresh participants">
@@ -274,7 +275,7 @@ export default function ParticipantsPage() {
                   type="text"
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  placeholder="e.g. HackArena2K26!"
+                  placeholder={`e.g. ${EVENT_BRANDING.name}${EVENT_BRANDING.edition}!`}
                   className="w-full bg-slate-950/50 border border-white/10 rounded-xl p-3 text-sm text-white focus-visible:ring-indigo-500/50"
                   autoComplete="off"
                 />

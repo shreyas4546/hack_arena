@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Timer, Trophy, ShieldAlert, Clock, Coffee } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { EVENT_BRANDING } from "@/config/branding";
 
 type TimerState = {
   status: "running" | "paused" | "stopped" | "unset";
@@ -151,7 +152,7 @@ export default function FullScreenTimer() {
           <div className="flex items-center gap-4 px-6 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-xl transition-all duration-1000">
             {isLunchBreak ? <Coffee className="w-6 h-6 text-amber-500 animate-pulse" /> : <Trophy className="w-6 h-6 text-amber-400" />}
             <span className="text-xl font-black uppercase tracking-[0.4em] text-white/80">
-              {isLunchBreak ? "REFUEL ZONE" : "HackArena Live"}
+              {isLunchBreak ? "REFUEL ZONE" : `${EVENT_BRANDING.name} Live`}
             </span>
           </div>
           
@@ -261,7 +262,7 @@ export default function FullScreenTimer() {
             <span>Local: {now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false })}</span>
           </div>
           <span className="hidden sm:inline">Hackathon Mission Control Display v2.1</span>
-          <span>&copy; HackArena 2K26</span>
+          <span>&copy; {EVENT_BRANDING.fullName}</span>
         </div>
       </div>
     </main>

@@ -3,6 +3,7 @@
 import { useEffect, useState, useMemo } from "react";
 import { Timer, Crown, Zap, Activity, ShieldAlert, MonitorPlay, Users, Trophy } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { EVENT_BRANDING } from "@/config/branding";
 import { formatDistanceToNow, differenceInMinutes } from "date-fns";
 
 type Team = {
@@ -107,7 +108,7 @@ export default function LiveProjectorPage() {
       <header className="relative z-10 p-6 flex justify-between items-center border-b border-white/5 bg-slate-950/50 backdrop-blur-md">
         <div className="flex items-center gap-4">
           <MonitorPlay className="w-8 h-8 text-cyan-400 drop-shadow-[0_0_10px_rgba(34,211,238,0.5)]" />
-          <h1 className="text-3xl font-black uppercase tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-white to-slate-400">HackArena Live</h1>
+          <h1 className="text-3xl font-black uppercase tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-white to-cyan-300">{EVENT_BRANDING.name} Live</h1>
         </div>
         <div className="flex items-center gap-6">
           <div className="flex items-center gap-2">

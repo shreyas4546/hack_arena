@@ -20,6 +20,7 @@ import { cn } from "@/lib/utils";
 import { CommandPresets } from "./CommandPresets";
 import { Tooltip } from "./Tooltip";
 import PremiumCard from "@/components/PremiumCard";
+import { EVENT_BRANDING } from "@/config/branding";
 
 // Dynamic import for Recharts (SSR-incompatible)
 // @ts-ignore
@@ -291,7 +292,7 @@ export default function AdminDashboard() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.setAttribute("download", `hackarena_teams_${new Date().toISOString().split('T')[0]}.csv`);
+    link.setAttribute("download", `${EVENT_BRANDING.csvPrefix}_teams_${new Date().toISOString().split('T')[0]}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);

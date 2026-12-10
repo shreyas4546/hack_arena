@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { EVENT_BRANDING } from "@/config/branding";
 
 const VERT_SHADER = `
   precision mediump float;
@@ -55,7 +56,7 @@ const FRAG_SHADER = `
     float paper_darkness = smoothstep(main_noise - .1, main_noise, t);
     color *= 1.0 - paper_darkness;
 
-    vec3 fire_color = fbm(6. * uv - vec2(0., .005 * u_time)) * vec3(6., 1.4, .0);
+    vec3 fire_color = fbm(6. * uv - vec2(0., .005 * u_time)) * vec3(0.0, 4.2, 6.0);
     float show_fire = smoothstep(.4, .9, fbm(10. * uv + 2. - vec2(0., .005 * u_time)));
     show_fire += smoothstep(.7, .8, fbm(.5 * uv + 5. - vec2(0., .001 * u_time)));
 
@@ -150,7 +151,7 @@ export default function FireOverlay() {
 
     // Load logo async and hot-swap into existing texture
     const logoImg = new Image();
-    logoImg.src = "/hackarena-logo.png";
+    logoImg.src = EVENT_BRANDING.logoPath;
     logoImg.onload = () => {
       const logoSize = 850;
       const aspect = logoImg.width / logoImg.height;

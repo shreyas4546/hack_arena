@@ -4,7 +4,7 @@ import React, { useRef, useState, useCallback } from "react";
 import { cn } from "@/lib/utils";
 
 interface PremiumCardProps extends React.HTMLAttributes<HTMLDivElement> {
-  /** The accent glow color, e.g. "rgba(251,146,60,0.15)" */
+  /** The accent glow color, e.g. "rgba(6,182,212,0.15)" */
   glowColor?: string;
   /** Disable the interactive spotlight effect */
   noSpotlight?: boolean;
@@ -15,7 +15,7 @@ interface PremiumCardProps extends React.HTMLAttributes<HTMLDivElement> {
 export default function PremiumCard({
   className,
   children,
-  glowColor = "rgba(251,146,60,0.12)",
+  glowColor = "rgba(6,182,212,0.14)",
   noSpotlight = false,
   noLift = false,
   style,
@@ -47,8 +47,8 @@ export default function PremiumCard({
         "bg-white/[0.02] border border-white/[0.05]",
         "backdrop-blur-xl transition-all duration-[400ms] ease-[cubic-bezier(0.23,1,0.32,1)]",
         !noLift && "hover:-translate-y-2 hover:scale-[1.015]",
-        "hover:border-orange-500/15",
-        "hover:shadow-[0_24px_64px_-16px_rgba(0,0,0,0.6),0_0_30px_-5px_rgba(251,146,60,0.06)]",
+        "hover:border-cyan-400/20",
+        "hover:shadow-[0_24px_64px_-16px_rgba(0,0,0,0.6),0_0_30px_-5px_rgba(6,182,212,0.1)]",
         className
       )}
       style={{
@@ -68,18 +68,18 @@ export default function PremiumCard({
       )}
 
       {/* ═══ Top Edge Highlight ═══ */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-orange-400/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10" />
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-400/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10" />
 
       {/* ═══ Corner Accent (top-right) ═══ */}
       <div className="absolute -top-px -right-px w-14 h-14 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-700">
-        <div className="absolute top-0 right-0 w-full h-px bg-gradient-to-l from-orange-400/40 to-transparent" />
-        <div className="absolute top-0 right-0 h-full w-px bg-gradient-to-b from-orange-400/40 to-transparent" />
+        <div className="absolute top-0 right-0 w-full h-px bg-gradient-to-l from-cyan-400/45 to-transparent" />
+        <div className="absolute top-0 right-0 h-full w-px bg-gradient-to-b from-cyan-400/45 to-transparent" />
       </div>
 
       {/* ═══ Corner Accent (bottom-left) ═══ */}
       <div className="absolute -bottom-px -left-px w-10 h-10 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-700 delay-100">
-        <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-cyan-400/30 to-transparent" />
-        <div className="absolute bottom-0 left-0 h-full w-px bg-gradient-to-t from-cyan-400/30 to-transparent" />
+        <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-sky-400/35 to-transparent" />
+        <div className="absolute bottom-0 left-0 h-full w-px bg-gradient-to-t from-sky-400/35 to-transparent" />
       </div>
 
       {/* ═══ Bottom Border Shimmer ═══ */}
