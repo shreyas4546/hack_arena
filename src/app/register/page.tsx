@@ -211,7 +211,7 @@ export default function RegisterPage() {
                         <option value="" disabled className="text-slate-500">
                           {domain ? "Pick a Statement..." : "Select Category first"}
                         </option>
-                        {domain && problemStatements[domain].map((ps) => (
+                        {domain && problemStatements[domain]?.map((ps) => (
                           <option key={ps.title} value={ps.title} className="bg-[#0e0e0e] text-white px-2 py-1">{ps.title}</option>
                         ))}
                       </select>

@@ -48,13 +48,22 @@ export default function SubmitPage() {
             .from("teams")
             .select("*")
             .eq("auth_user_id", session.user.id)
+            .order("event_id", { ascending: false })
+            .limit(1)
             .maybeSingle();
 
           if (teamData) {
             if (teamData.team_name) setTeamName(teamData.team_name);
             if (teamData.repo_url) setRepoUrl(teamData.repo_url);
-            if (teamData.category) setCategory(teamData.category);
-            if (teamData.problem_statement) setProblemStatement(teamData.problem_statement);
+            if (teamData.category && problemStatements[teamData.category]) {
+              setCategory(teamData.category);
+              if (
+                teamData.problem_statement &&
+                problemStatements[teamData.category].some((p) => p.title === teamData.problem_statement)
+              ) {
+                setProblemStatement(teamData.problem_statement);
+              }
+            }
             if (teamData.deployment_url) setDeployUrl(teamData.deployment_url);
           }
         } else {
@@ -252,7 +261,7 @@ export default function SubmitPage() {
                     <SelectValue placeholder={category ? "Select a Problem Statement" : "Select Category First"} />
                   </SelectTrigger>
                   <SelectContent className="bg-[#070b10] border-white/[0.08] text-white rounded-xl">
-                    {category ? problemStatements[category].map((prob) => (
+                    {category && problemStatements[category] ? problemStatements[category].map((prob) => (
                       <SelectItem key={prob.title} value={prob.title} className="focus:bg-cyan-500/15 focus:text-cyan-100">{prob.title}</SelectItem>
                     )) : null}
                   </SelectContent>
